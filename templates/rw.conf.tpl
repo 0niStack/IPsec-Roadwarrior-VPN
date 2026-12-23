@@ -1,6 +1,7 @@
 connections {
   rw-eap {
     version = 2
+    proposals = aes256-sha256-modp2048,default
     local_addrs = %any
     pools = rw-pool
     send_certreq = no
@@ -17,12 +18,14 @@ connections {
     children {
       net {
         local_ts = ${LOCAL_TS}
+        esp_proposals = aes128gcm16,aes256-sha256,default
         dpd_action = clear
       }
     }
   }
   rw-cert {
     version = 2
+    proposals = aes256-sha256-modp2048,default
     local_addrs = %any
     pools = rw-pool
     send_certreq = no
@@ -39,6 +42,7 @@ connections {
     children {
       net {
         local_ts = ${LOCAL_TS}
+        esp_proposals = aes128gcm16,aes256-sha256,default
         dpd_action = clear
       }
     }
